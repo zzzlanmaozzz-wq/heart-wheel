@@ -10,6 +10,13 @@ footer{gap:20px}
 .consent{gap:6px}
 .tg{min-height:42px;gap:6px;font-size:14px;font-weight:600;color:#66414e}
 .tg:hover{color:#be1d42}
+.footer-links,.repo-link{display:flex;align-items:center;justify-content:center;gap:6px}
+.footer-links{gap:18px;flex-wrap:wrap}
+.footer-links a{min-height:44px;white-space:nowrap}
+.repo-link{font-size:14px;color:#66414e;font-weight:600;text-decoration:none}
+.repo-link:hover{color:#be1d42}
+html[data-dark] .repo-link{color:#ffd294}
+@media(max-width:760px){.repo-link{font-size:13px}.footer-links{gap:12px}}
 #lobby{width:min(89%,1160px);margin:auto;padding-block:12px 20px}
 .welcome{justify-content:center;gap:22px;font-size:clamp(40px,4vw,58px);margin-left:1em}
 .welcome h1{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;letter-spacing:.02em;font-weight:900;color:#d82047}

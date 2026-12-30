@@ -49,6 +49,8 @@
 
 ## 部署及维护
 
+将 `deploy/.env.example` 复制为 `deploy/.env.local`，设置自己的域名、IPv4 地址和备用 HTTPS 端口。在项目根目录运行 `python deploy/build.py`，打包时会将示例地址替换为本地配置。真实配置和生成的安装包均已排除在 Git 之外，请勿将安装包上传到公开的发布页。
+
 服务位于服务器 /opt/heart-wheel。Docker Compose 项目为 heart-wheel。Nginx 使用标准 HTTP、HTTPS 端口和部署时指定的备用端口。HTTP 访问自动转向 HTTPS。Flask API 只在容器网络中开放。数据库存放在 data/heart.sqlite3。部署新版本前用 SQLite 的 backup 接口保存快照，保留 data、acme、tls、protected 和 .env。
 
 以下命令在服务器项目目录执行。
