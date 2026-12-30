@@ -33,7 +33,7 @@
     <section id="signin" hidden>
       <form id="login" method="post">
         <h1>管理员登录</h1>
-        <p class="hint">登录后可审核玩家提交的题目。</p>
+        <p class="hint">登录后可审核题目、匿名来信和回信。</p>
         <label for="username">管理员账号</label>
         <input id="username" name="username" required autocomplete="username" spellcheck="false" autocapitalize="none">
         <label for="password">密码</label>
@@ -49,11 +49,16 @@
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>刷新
         </button>
       </div>
+      <div id="sections" role="group" aria-label="内容类型">
+        <button type="button" data-section="posts" aria-pressed="true">游戏题目</button>
+        <button type="button" data-section="grove" aria-pressed="false">匿名树洞</button>
+      </div>
       <div class="toolbar">
         <div id="filters" role="group" aria-label="按审核状态筛选">
           <button type="button" data-filter="pending" aria-pressed="true">待审核 <span>—</span></button>
           <button type="button" data-filter="approved" aria-pressed="false">已发布 <span>—</span></button>
           <button type="button" data-filter="rejected" aria-pressed="false">已驳回 <span>—</span></button>
+          <button type="button" data-filter="reported" aria-pressed="false" hidden>举报 <span>—</span></button>
         </div>
         <div class="feedback">
           <p id="status" role="status" aria-live="polite"></p>
@@ -86,7 +91,9 @@
           <bdi class="author"></bdi>
           <time></time>
         </div>
+        <p class="original" hidden></p>
         <p class="text" dir="auto"></p>
+        <p class="flags" hidden></p>
       </div>
       <div class="actions"></div>
     </li>

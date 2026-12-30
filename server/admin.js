@@ -13,7 +13,15 @@ const topics = new Map(Object.entries({
 }))
 const tiers = ['初遇', '心动', '暧昧', '热恋', '炽热', '字母圈']
 const filters = [...document.querySelectorAll('[data-filter]')]
+const sections = [...document.querySelectorAll('[data-section]')]
 const emptyText = { pending:'暂时没有待审核的题目', approved:'还没有已发布的题目', rejected:'还没有已驳回的题目' }
+const groveEmpty = { pending:'没有待审核的信件', approved:'暂无已发布的信件', rejected:'暂无已驳回的信件', reported:'没有待处理的举报' }
+const groveHints = {
+  pending:'审核通过后公开。请勿放行包含真实身份、联系方式、骚扰或广告的内容。',
+  approved:'撤回原信时，其回信也会暂时隐藏。重新发布原信后，已通过的回信会恢复展示。',
+  rejected:'退回待审后可以重新评估。',
+  reported:'核对举报原因后，可选择下架或保留。操作会处理这条内容的所有当前举报。'
+}
 const hints = {
   pending:'通过后，题目将向玩家公开。',
   approved:'撤回后，题目将停止展示并回到待审核列表。',
@@ -23,7 +31,7 @@ const date = new Intl.DateTimeFormat('zh-CN', {
   year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false
 })
 const size = 20
-let filter = 'pending', page = 1, pages = 1, busy = false, undo = null
+let section = 'posts', filter = 'pending', page = 1, pages = 1, busy = false, undo = null
 
 async function api(route, payload) {
   const controller = new AbortController()
@@ -66,8 +74,16 @@ function clearList() {
   $('pages').hidden = true
 }
 
+function highlightSection() {
+  $('dashboard').classList.toggle('grove', section === 'grove')
+  sections.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.section === section)))
+  document.querySelector('[data-filter="reported"]').hidden = section !== 'grove'
+}
+
 function showLogin(message = '') {
   clearList()
+  section = 'posts'
+  highlightSection()
   filter = 'pending'
   page = pages = 1
   undo = null
@@ -112,8 +128,23 @@ async function run(task) {
 function postRow(post) {
   const row = $('post').content.firstElementChild.cloneNode(true)
   const field = selector => row.querySelector(selector)
-  field('.topic').textContent = topics.get(post.topic) || post.topic || '未分类'
-  field('.tier').textContent = Number.isInteger(post.tier) ? (tiers[post.tier] || '不限热度') : '不限热度'
+  const grove = section === 'grove'
+  if (grove) {
+    field('.topic').textContent = post.original ? '回信' : '来信'
+    field('.tier').textContent = post.category
+    if (post.original) {
+      field('.original').hidden = false
+      field('.original').textContent = (post.parentState === 'approved' ? '原信 · ' : '原信暂不可见 · ') + post.original
+    }
+    const reasons = Object.entries(post.reports).map(([reason, count]) => reason + ' × ' + count)
+    if (reasons.length) {
+      field('.flags').hidden = false
+      field('.flags').textContent = '举报 · ' + reasons.join('，')
+    }
+  } else {
+    field('.topic').textContent = topics.get(post.topic) || post.topic || '未分类'
+    field('.tier').textContent = Number.isInteger(post.tier) ? (tiers[post.tier] || '不限热度') : '不限热度'
+  }
   field('.author').textContent = post.author || '游客'
   field('.text').textContent = post.text
   const created = new Date(post.created)
@@ -126,23 +157,34 @@ function postRow(post) {
     button.type = 'button'
     button.className = style
     button.textContent = label
-    button.addEventListener('click', () => review({ id:post.id, from:post.status, status:to }))
+    button.addEventListener('click', () => review({ id:post.id, from:post.status, status:to, version:post.version }))
     field('.actions').append(button)
   }
-  if (post.status === 'pending') {
+  if (grove && filter === 'reported') {
+    addAction('dismiss', '保留内容', 'outline')
+    addAction('rejected', '下架并驳回', 'primary')
+  } else if (post.status === 'pending') {
     addAction('rejected', '驳回', 'outline reject')
-    addAction('approved', '通过并发布', 'primary')
+    if (!grove || !post.original || post.parentState === 'approved') {
+      addAction('approved', '通过并发布', 'primary')
+    } else {
+      field('.actions').append('等待原信发布')
+    }
   } else {
     addAction('pending', post.status === 'approved' ? '撤回至待审' : '重新送审', 'outline')
   }
   return row
 }
 
-async function load(nextFilter = filter, nextPage = page, message = '') {
+async function load(nextFilter = filter, nextPage = page, message = '', nextSection = section) {
+  const grove = nextSection === 'grove'
   const query = new URLSearchParams({ status:nextFilter, page:String(nextPage) })
-  const data = await api('posts?' + query)
+  const data = await api((grove ? 'grove/posts?' : 'posts?') + query)
   const max = Math.max(1, Math.ceil(data.total / size))
-  if (nextPage > max) return load(nextFilter, max, message)
+  if (nextPage > max) return load(nextFilter, max, message, nextSection)
+  if (nextSection !== section) undo = null
+  section = nextSection
+  highlightSection()
   if (filter !== nextFilter || page !== nextPage) window.scrollTo(0, 0)
   filter = nextFilter
   page = nextPage
@@ -154,16 +196,18 @@ async function load(nextFilter = filter, nextPage = page, message = '') {
   })
   $('items').replaceChildren(...data.items.map(postRow))
   $('empty').hidden = data.items.length !== 0
-  $('empty-text').textContent = emptyText[filter]
+  $('empty-text').textContent = (grove ? groveEmpty : emptyText)[filter]
   $('pages').hidden = pages <= 1
   $('page-info').textContent = page + ' / ' + pages
-  status(message || hints[filter])
+  status(message || (grove ? groveHints : hints)[filter])
 }
 
 function review(change, reversing = false) {
   run(async () => {
+    const grove = section === 'grove'
+    let result
     try {
-      await api('moderate', change)
+      result = await api(grove ? 'grove/moderate' : 'moderate', change)
     } catch (error) {
       if ([404, 409].includes(error.status)) {
         undo = null
@@ -171,9 +215,12 @@ function review(change, reversing = false) {
       }
       throw error
     }
-    undo = reversing ? null : { id:change.id, status:change.from, from:change.status }
-    const feedback = reversing ? '已撤销上次操作。' :
-      { approved:'题目已发布。', rejected:'题目已驳回。', pending:'已退回待审核列表。' }[change.status]
+    undo = reversing || change.status === 'dismiss' ? null :
+      { id:change.id, status:change.from, from:change.status, version:result.version }
+    const kind = grove ? '信件' : '题目'
+    const feedback = reversing ? '已撤销上次操作。' : {
+      approved:kind+'已发布。', rejected:kind+'已驳回。', pending:'已退回待审核列表。', dismiss:'已处理举报并保留内容。'
+    }[change.status]
     try {
       await load(filter, page, feedback)
     } catch (error) {
@@ -216,6 +263,7 @@ $('logout').addEventListener('click', () => run(async () => {
   showLogin()
 }))
 filters.forEach(button => button.addEventListener('click', () => run(() => load(button.dataset.filter, 1))))
+sections.forEach(button => button.addEventListener('click', () => run(() => load('pending', 1, '', button.dataset.section))))
 $('refresh').addEventListener('click', () => run(() => load()))
 $('previous').addEventListener('click', () => run(() => load(filter, page - 1)))
 $('next').addEventListener('click', () => run(() => load(filter, page + 1)))

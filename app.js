@@ -497,4 +497,8 @@ if(isWheel) render(true)
 document.querySelector('header').inert=false
 document.querySelector('.hero').inert=false
 if(game?.result) resultSheet()
+if(isWheel && !game && new URLSearchParams(location.search).get('circle')==='1'){
+  history.replaceState(null,'','/wheel')
+  openCircle('tier')
+}
 window.addEventListener('pageshow',e=>{if(e.persisted) location.reload()})

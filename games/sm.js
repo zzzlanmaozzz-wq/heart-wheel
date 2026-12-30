@@ -79,7 +79,7 @@ export function mountDaily(root,host) {
       (changing?btn('back','保留当前任务','sd-cancel'):'')
   }
   function cover(task) {
-    if(!task) return '<div class="sd-cover">'+artwork+'<h2>今天还没有抽取</h2><p>每天可抽取一次，最多更换三次。<br>已绑定的搭档能看到当天所有任务和完成度。</p></div>'
+    if(!task) return '<div class="sd-cover">'+artwork+'<h2>今天还没有抽取</h2><p>每天可抽取一次，最多更换三次。<br>绑定后抽到的任务和完成度会与搭档共享。</p></div>'
     return '<div class="sd-cover filled"><div class="sd-line">'+label(task)+'<small>'+(task.community?'玩家投稿':'今日任务')+'</small></div><h2>'+words(task.text)+'</h2>'+
       '<div class="sd-line sd-progress">'+pct(task.progress)+'</div>'+cheerText(task)+'</div>'
   }

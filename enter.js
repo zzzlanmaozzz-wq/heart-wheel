@@ -1,4 +1,6 @@
-const route=new URLSearchParams(location.search).get('game')||location.pathname.split('/')[1]
+const pathKey=location.pathname.split('/')[1]
+const route=(!pathKey||pathKey==='index.html')?new URLSearchParams(location.search).get('game')||'':pathKey
+if(route==='swap'||(!route&&location.hash==='#circle'))document.documentElement.setAttribute('data-dark','')
 if (window.isSecureContext) {
   window.heartSession=fetch('/api/me',{credentials:'same-origin',cache:'no-store',redirect:'error',
     signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(5000):undefined})

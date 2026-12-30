@@ -4,7 +4,7 @@ import { icon } from './icons.js'
 const titles = {
   wheel: '心动转盘', cards: '心动卡牌', dice: '浪漫骰子', 'truth-or-dare': '真心话大冒险',
   board: '心动棋盘', bingo: '默契宾果', keywords: '关键词剧场', never: '我从来没有',
-  'position-wheel': '姿势转盘', sm:'随机 SM 任务'
+  'position-wheel': '姿势转盘', sm:'随机 SM 任务', swap:'角色互换夜'
 }
 const profileIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c.6-4 3.9-6 9-6s8.4 2 9 6"/></svg>'
 const escape = value => String(value).replace(/[&<>"']/g, ch =>
@@ -168,12 +168,14 @@ export async function initAccount() {
         ${nicknameField}<button type="submit" class="btn secondary">设置昵称</button>
       </form>`}
       <div class="acc-jumps">
+        <a href="/space">${icon('heart')}双人空间</a>
+        <a href="/grove">${icon('whisper')}匿名树洞</a>
         <a href="/sm#partner">${icon('sync')}搭档任务</a>
         <a href="/sm#mine">${icon('custom')}我的投稿</a>
       </div>
       <div class="acc-pair">
         <div class="acc-bar"><h3 class="acc-subtitle">我的搭档</h3>${action('refresh', icon('reset') + '刷新状态')}</div>
-        <p class="acc-small acc-privacy">确认绑定后，双方可以查看彼此今天抽到的任务和完成百分比，互送鼓励。个人文字复盘仅自己可见。</p>
+        <p class="acc-small acc-privacy">双方可以查看本次绑定后当天新抽的任务和完成度，互送鼓励。个人文字复盘仅自己可见。</p>
         ${pairing(user, invite, confirm)}
       </div>${records(stats)}`)
     if (invite) {

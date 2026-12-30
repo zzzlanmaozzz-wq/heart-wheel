@@ -1,5 +1,8 @@
 *
 !app.py
+!rooms.py
+!space.py
+!grove.py
 !daily.py
 !daily_bank.json
 !captcha.py

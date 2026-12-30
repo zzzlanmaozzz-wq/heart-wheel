@@ -55,7 +55,7 @@ class TierMigrationTest(unittest.TestCase):
         with closing(sqlite3.connect(self.path)) as db:
             return {table: db.execute(f"SELECT {fields} FROM {table} ORDER BY 1,2").fetchall()
                     for table, fields in (
-                        ("users", "*"), ("pairs", "*"), ("nicknames", "*"), ("stats", "*"),
+                        ("users", "*"), ("pairs", "applicant,owner,accepted"), ("nicknames", "*"), ("stats", "*"),
                         ("submissions", "rowid,*"), ("daily_tasks", "rowid,*"),
                         ("task_views", "*"), ("cheers", "*"), ("fixture_log", "rowid,*"))}
 

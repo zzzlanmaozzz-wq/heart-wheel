@@ -88,6 +88,32 @@ input {
 #dashboard { padding: clamp(20px, 4vw, 44px) 0 62px }
 .heading, .post, .feedback { justify-content: space-between }
 .heading { margin-bottom: 14px }
+#sections {
+  display: inline-flex;
+  gap: 4px;
+  border-radius: 14px;
+  padding: 4px;
+  background: #efe3e3;
+}
+#sections button { color: #724558 }
+#sections button[aria-pressed="true"] { color: var(--wine); background: white; box-shadow: 0 2px 7px #75244111 }
+#sections [data-section="grove"][aria-pressed="true"] { color: #174934 }
+#filters button[data-filter="reported"] span { color: #983b23; background: #ffe8d3 }
+#filters button[data-filter="reported"][aria-pressed="true"] span { color: white; background: #9e3a23 }
+.original,.flags {
+  margin-top: 12px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.original { border-left: 3px solid #a4bca5; background: #f1f5ee; color: #486051 }
+.flags { color: #923624; background: #fff0df }
+.actions button:disabled { white-space: normal }
+#dashboard.grove .post { align-items: start }
+#dashboard.grove .actions { position: sticky; top: 124px }
+#dashboard.grove .topic { color: #245b42; background: #e9f2e8 }
 .toolbar { position: sticky; top: 0; z-index: 1; padding: 9px 0 5px; background-color: var(--paper) }
 #filters { gap: 29px; box-shadow: inset 0 -1px var(--line) }
 #filters button { color: var(--soft); padding: 0 2px; border-radius: 0; border-bottom: 3px solid transparent; min-height: 49px; font-size: 16px }
@@ -145,8 +171,11 @@ input {
   .metadata { font-size: 12px; column-gap: 7px }
   .metadata time { margin-right: 0 }
   .author { margin-left: 0 }
+  #dashboard.grove .actions { position: static }
+  #sections { width: 100% }
+  #sections button { flex: 1 }
 }
-@media (max-width: 400px) {
+@media (max-width: 440px) {
   .space-name { display: none }
   #filters button { font-size: 13px; gap: 3px; flex-direction: column; padding: 7px 0 }
   .actions button { flex: 1; padding-inline: 10px }

@@ -31,11 +31,12 @@ def post_count(db, uid):
         (uid, start, start+86400000)).fetchone()[0]
 
 
-def partner(db, uid):
+def binding(db, uid):
     pair = relation(db, uid)
-    if not pair or not pair["accepted"]:
-        return None
-    return pair["owner"] if uid == pair["applicant"] else pair["applicant"]
+    if not pair or not pair["accepted"] or not pair["link_id"]:
+        return None, None
+    other = pair["owner"] if uid == pair["applicant"] else pair["applicant"]
+    return other, pair["link_id"]
 
 
 def mark_view(db, post, viewer, uid):
@@ -85,18 +86,23 @@ def mine():
                        posted=post_count(db,uid))
 
 
-def today_rows(db,uid,day,public=False,other=None):
+def today_rows(db,uid,day,other,link,*,public=False):
     # Construct a narrow projection for the other person. A note/rating is never shared.
     fields = 't.id,t.seq,t.topic,t.tier,t.text,t.drawn,t.progress,t.source'
     if not public:
         fields += ',t.note,t.rating,t.version'
     rows = db.execute(f"""SELECT {fields}, c.reaction, s.status FROM daily_tasks t
         LEFT JOIN submissions s ON t.source=s.id
-        LEFT JOIN cheers c ON c.task=t.id AND c.sender=?
-        WHERE t.uid=? AND t.day=? ORDER BY t.seq""",(other,uid,day))
+        LEFT JOIN daily_shares d ON d.task=t.id AND d.link=?
+        LEFT JOIN cheers c ON c.task=d.task AND c.sender=?
+        WHERE t.uid=? AND t.day=? AND (?=0 OR d.task IS NOT NULL)
+        ORDER BY t.seq""",(link,other,uid,day,public))
     result=[]
     for row in rows:
         item=dict(row)
+        if public:
+            # Never reveal how many tasks the author drew before this binding.
+            item['seq']=len(result)
         item['withdrawn']=item['source'].startswith('p-') and item.pop('status',None)!='approved'
         item.pop('status',None)
         if item['withdrawn']:
@@ -108,11 +114,11 @@ def today_rows(db,uid,day,public=False,other=None):
 
 def snapshot(db,uid):
     day,_=bounds()
-    other=partner(db,uid)
-    mine=today_rows(db,uid,day,other=other)
+    other,link=binding(db,uid)
+    mine=today_rows(db,uid,day,other,link)
     theirs=None
     if other:
-        theirs=dict(name=nickname(db,other) or "搭档",tasks=today_rows(db,other,day,True,uid))
+        theirs=dict(name=nickname(db,other) or "搭档",tasks=today_rows(db,other,day,uid,link,public=True))
     return jsonify(day=day, tasks=mine, posted=post_count(db,uid),
                    partner=theirs, replacements=3-max(0,len(mine)-1),
                    nickname=nickname(db,uid))
@@ -182,9 +188,13 @@ def draw():
         if seq>=4:
             raise Invalid("今天已更换 3 次，明天再来吧",429)
         row=choose(db,uid,day,kind,tier)
+        task_id=secrets.token_hex(16)
         db.execute("""INSERT INTO daily_tasks(id,uid,day,seq,source,topic,tier,text,drawn)
-            VALUES (?,?,?,?,?,?,?,?,?)""",(secrets.token_hex(16),uid,day,seq,row["id"],row["topic"],
+            VALUES (?,?,?,?,?,?,?,?,?)""",(task_id,uid,day,seq,row["id"],row["topic"],
             tier,row["text"],now()*1000))
+        _,link=binding(db,uid)
+        if link:
+            db.execute("INSERT INTO daily_shares(task,link) VALUES (?,?)",(task_id,link))
         if row["id"].startswith("p-"):
             mark_view(db,row["id"],digest("reader",str(uid)),uid)
         return snapshot(db,uid)
@@ -226,10 +236,11 @@ def cheer():
         raise Invalid("请选择有效的回应")
     with transaction() as db:
         uid=account(db)["id"]
-        other=partner(db,uid)
+        other,link=binding(db,uid)
         task=field("id")
-        if not other or not db.execute("SELECT 1 FROM daily_tasks WHERE id=? AND uid=? AND day=?",
-                    (task,other,bounds()[0])).fetchone():
+        if not other or not db.execute("""SELECT 1 FROM daily_tasks t JOIN daily_shares d ON d.task=t.id
+                    WHERE t.id=? AND t.uid=? AND t.day=? AND d.link=?""",
+                    (task,other,bounds()[0],link)).fetchone():
             raise Invalid("请先确认绑定关系和今天的任务",403)
         db.execute("""INSERT INTO cheers VALUES (?,?,?) ON CONFLICT(task)
                     DO UPDATE SET sender=excluded.sender,reaction=excluded.reaction""",(task,uid,signal))
@@ -296,5 +307,14 @@ def install(app):
     app.extensions["sm_bank"]=json.loads(Path(__file__).with_name('daily_bank.json').read_text('utf-8'))
     with app.app_context():
         _migrate_tiers()
+        # Only draws inside an accepted binding are shared. No retroactive grants
+        # for legacy rows, whose original binding cannot be reliably established.
+        connect().executescript("""
+            CREATE TABLE IF NOT EXISTS daily_shares(
+                task TEXT PRIMARY KEY REFERENCES daily_tasks(id) ON DELETE CASCADE,
+                link TEXT NOT NULL REFERENCES pairs(link_id) ON DELETE CASCADE
+            );
+            CREATE INDEX IF NOT EXISTS daily_share_link ON daily_shares(link);
+        """)
     app.register_blueprint(bp,url_prefix='/api/daily')
 

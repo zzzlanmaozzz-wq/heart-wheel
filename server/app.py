@@ -20,7 +20,7 @@ from werkzeug.exceptions import HTTPException
 from captcha import random_code, to_png
 
 GAMES = frozenset(("wheel", "cards", "dice", "truth-or-dare", "board", "bingo",
-                   "keywords", "never", "position-wheel"))
+                   "keywords", "never", "position-wheel", "swap"))
 COOKIE = "__Host-heart"
 SESSION_TTL = 30 * 86400
 MAX_VALUE = 256 * 1024
@@ -150,7 +150,7 @@ def account(db, optional=False):
 
 
 def relation(db, uid):
-    return db.execute("""SELECT applicant,owner,accepted FROM pairs
+    return db.execute("""SELECT applicant,owner,accepted,link_id,bound_at FROM pairs
                          WHERE applicant=? OR owner=?""", (uid,uid)).fetchone()
 
 
@@ -320,7 +320,8 @@ def pair():
             db.execute("DELETE FROM invites WHERE owner=?", (uid,))
         elif action in {"accept", "reject"} and link and not link["accepted"] and link["owner"] == uid:
             if action == "accept":
-                db.execute("UPDATE pairs SET accepted=1 WHERE owner=?", (uid,))
+                db.execute("UPDATE pairs SET accepted=1,link_id=?,bound_at=? WHERE owner=?",
+                           (secrets.token_hex(16),now(),uid))
             else:
                 db.execute("DELETE FROM pairs WHERE owner=?", (uid,))
         elif action == "cancel" and link and not link["accepted"] and link["applicant"] == uid:
@@ -390,6 +391,17 @@ def create_app(config=None):
     with app.app_context():
         db = connect()
         db.executescript(Path(__file__).with_name("schema.sql").read_text(encoding="utf8"))
+        # Each accepted binding gets a fresh namespace. Rebinding must never
+        # make an old space available to a new (or previously unlinked) pair.
+        with transaction() as db:
+            columns={row["name"] for row in db.execute("PRAGMA table_info(pairs)")}
+            if "link_id" not in columns:
+                db.execute("ALTER TABLE pairs ADD COLUMN link_id TEXT")
+            if "bound_at" not in columns:
+                db.execute("ALTER TABLE pairs ADD COLUMN bound_at INTEGER")
+            db.execute("CREATE UNIQUE INDEX IF NOT EXISTS pair_link ON pairs(link_id)")
+            db.execute("""UPDATE pairs SET link_id=lower(hex(randomblob(16))), bound_at=?
+                WHERE accepted=1 AND link_id IS NULL""", (now(),))
         db.execute("INSERT OR IGNORE INTO secrets VALUES ('server',?)", (secrets.token_bytes(32),))
         app.extensions["server_key"] = db.execute("SELECT value FROM secrets WHERE name='server'").fetchone()[0]
         app.extensions["dummy_hash"] = PASSWORDS.hash(secrets.token_urlsafe(32))
@@ -424,7 +436,7 @@ def create_app(config=None):
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
-        if request.blueprint == "moderator":
+        if request.blueprint == "moderator" or request.path.startswith("/manage-"):
             response.headers["Referrer-Policy"] = "strict-origin"
             response.headers["X-Robots-Tag"] = "noindex, nofollow, noarchive"
             response.headers["X-Frame-Options"] = "DENY"
@@ -454,4 +466,10 @@ def create_app(config=None):
     install(app)
     from daily import install as install_daily
     install_daily(app)
+    from rooms import install as install_rooms
+    from space import install as install_space
+    from grove import install as install_grove
+    install_rooms(app)
+    install_space(app)
+    install_grove(app)
     return app

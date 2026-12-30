@@ -1,3 +1,4 @@
+import {mountCatalog} from './games/catalog.js'
 import {avatar,icon,badge} from './icons.js'
 import {levels,remember} from './game.js'
 import {communityView} from './community.js'
@@ -16,18 +17,23 @@ const games=[
   ['sm','随机 SM 任务','每日抽取，和搭档互动','每个账号每天可抽一项任务，并且最多更换三次。绑定后，可以互相查看当天的任务与完成度，也可以发出鼓励。每天按北京时间零点重置。','sm']
 ]
 const page=document.documentElement.dataset.page
-export const id=new URLSearchParams(location.search).get('game')||location.pathname.split('/')[1]
-const info=id==='community'?['community','投稿广场']:games.find(g=>g[0]===id)
+const path=location.pathname.split('/')[1]
+export const id=(!path||path==='index.html')?new URLSearchParams(location.search).get('game')||'':path
+const modules=new Map([
+  ['rooms',['多人派对','mountRooms','房主设置人数、热度和回合，用房间号、链接或二维码邀请朋友。每个人用自己的手机查看身份和任务，可以随时跳过或离开。']],
+  ['grove',['树洞','mountGrove','读一封匿名来信，或登录后写下想说的话。公开前会经过审核，请勿包含姓名、联系方式或其他隐私。']],
+  ['space',['双人空间','mountSpace','两个人分别登录，在账号页面生成和输入邀请码，确认绑定后就能使用你们的双人空间。']],
+  ['swap',['角色互换夜','mountSwap','一起选择想玩的内容，确认后开始计时。铃响时交换主导权，也可以随时暂停、跳过或结束。']],
+  ['quiz',['心理测试','mountQuiz','根据此刻的真实想法作答。结果只用于娱乐和交流，未经分享不会发给其他人。']]
+])
+const entry=modules.get(id)
+const info=entry?[id,entry[0],'',entry[2],id]:id==='community'?['community','投稿广场']:games.find(g=>g[0]===id)
 const root=document.getElementById('arcade')
 const lobby=document.getElementById('lobby')
-function lobbyView(){
+if(page==='home'||!info){
   document.documentElement.dataset.page='home'
-  lobby.innerHTML='<div class="welcome"><img width="46" height="46" src="/assets/red-small.webp" alt=""><h1>今晚玩什么？</h1><img width="39" height="39" src="/assets/pink-small.webp" alt=""></div>'+
-    '<div class="lobby-intro"><span>10 款双人游戏，全部免费</span><a href="/community">'+icon('custom')+'投稿广场'+icon('right')+'</a></div>'+
-    '<div class="library">'+games.map(([slug,title,hint],i)=>'<a class="game-link g'+i+'" href="/'+slug+'"><img src="/assets/item-'+i+'.webp" width="128" height="128" alt=""><div><h2>'+title+'</h2><p>'+hint+'</p></div>'+icon('right')+'</a>').join('')+'</div>'
-}
-if(page==='home'||!info) lobbyView()
-else document.title=info[1]+' · 心动时刻'
+  mountCatalog(lobby,games)
+} else document.title=info[1]+' · 心动时刻'
 if(info?.[4]){
   const sheet=document.createElement('link')
   sheet.rel='stylesheet'
@@ -77,6 +83,16 @@ export function websiteStorage(account,notify) {
 }
 export function makeArcade(host){
   const {escape,show,close,action,store,read,record,options,pool,atLevel}=host
+  if(entry){
+    root.classList.add('app-'+id)
+    document.documentElement.dataset.module=id
+    import('./games/'+id+'.js').then(mod=>mod[entry[1]](root,{...host,sound:()=>{enableSound();tick()}})).catch(err=>{
+      console.error(err)
+      root.innerHTML='<div class="empty-state"><p>暂时无法加载，请刷新重试。</p><a href="/">返回全部游戏</a></div>'
+    })
+    return {rules:()=>show(info[1],'<p class="question">'+info[3]+'</p>'+action('close','知道了')),
+      handle(){},dismiss(){},changeTier(){},view(){}}
+  }
   if(id==='sm') {
     root.classList.add('daily-center')
     import('./games/sm.js').then(mod=>mod.mountDaily(root,host)).catch(err=>{
@@ -181,4 +197,3 @@ export function makeArcade(host){
   }
   return {rules,handle,view,dismiss,changeTier:n=>{if(round){round.tier=n;round.progress=0;save()}}}
 }
-

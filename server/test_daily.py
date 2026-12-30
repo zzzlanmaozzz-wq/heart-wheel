@@ -273,16 +273,15 @@ class DailyTest(unittest.TestCase):
         a = self.register("29001", "朝露")
         b = self.register("29002", "晚星")
         c = self.register("29003", "无关玩家")
-        a_task = self.draw(a)["tasks"][0]
-        self.review(a, a_task, progress=72, rating=5, note="保密的笔记")
-        b_task = self.draw(b)["tasks"][0]
-        react = {"id": a_task["id"], "reaction": "加油"}
         code = self.request(a, "pair", {"action": "invite"})["code"]
         self.request(b, "pair", {"action": "join", "code": code})
         for user in (a, b, c):
             self.assertIsNone(self.request(user, "daily")["partner"])
-        self.request(b, "daily/cheer", react, 403)
         self.request(a, "pair", {"action": "accept"})
+        a_task = self.draw(a)["tasks"][0]
+        self.review(a, a_task, progress=72, rating=5, note="保密的笔记")
+        b_task = self.draw(b)["tasks"][0]
+        react = {"id": a_task["id"], "reaction": "加油"}
         self.assertEqual(self.request(a, "daily")["partner"]["name"], "晚星")
         partner = self.request(b, "daily")["partner"]
         self.assertEqual(partner["name"], "朝露")
@@ -315,9 +314,66 @@ class DailyTest(unittest.TestCase):
         self.request(b, "pair", {"action": "accept"})
         for client in (a, b):
             self.assertIsNone(self.request(client, "daily")["tasks"][0]["reaction"])
+            self.assertEqual(self.request(client, "daily")["partner"]["tasks"], [])
+        self.request(b, "daily/cheer", react, 403)
+        new_task = self.draw(a, previous=a_task["id"])["tasks"][-1]
+        self.assertEqual([t["seq"] for t in self.request(b, "daily")["partner"]["tasks"]], [0])
         self.clock += 1
         self.assertEqual(self.request(b, "daily")["partner"]["tasks"], [])
-        self.request(b, "daily/cheer", react, 403)
+        self.request(b, "daily/cheer", {**react, "id": new_task["id"]}, 403)
+
+    def test_same_second_reassignment_never_reshares_history_or_original_sequence(self):
+        a = self.register("29101", "朝露")
+        b = self.register("29102", "晚星")
+        c = self.register("29103", "清风")
+        private = self.draw(a)["tasks"][0]
+        code = self.request(a, "pair", {"action": "invite"})["code"]
+        self.request(b, "pair", {"action": "join", "code": code})
+        self.request(b, "daily/cheer", {"id":private["id"], "reaction":"加油"}, 403)
+        self.request(a, "pair", {"action": "accept"})
+        self.assertEqual(self.request(b, "daily")["partner"]["tasks"], [])
+        self.request(b, "daily/cheer", {"id":private["id"], "reaction":"加油"}, 403)
+        first = self.draw(a, previous=private["id"])["tasks"][-1]
+        self.review(a, first, progress=60, note="个人记录")
+        self.request(b, "daily/cheer", {"id":first["id"], "reaction":"加油"})
+        self.request(a, "pair", {"action": "unlink"})
+        code = self.request(c, "pair", {"action": "invite"})["code"]
+        self.request(a, "pair", {"action": "join", "code": code})
+        self.request(c, "pair", {"action": "accept"})
+        self.assertEqual(self.request(c, "daily")["partner"]["tasks"], [])
+        second = self.draw(a, previous=first["id"])["tasks"][-1]
+        third = self.draw(a, previous=second["id"])["tasks"][-1]
+        self.app = create_app(self.config)
+        shared = self.request(c, "daily")["partner"]["tasks"]
+        self.assertEqual([(t["id"], t["seq"]) for t in shared], [(second["id"],0), (third["id"],1)])
+        for task in (private, first):
+            self.request(c, "daily/cheer", {"id":task["id"], "reaction":"加油"}, 403)
+        self.request(b, "daily/cheer", {"id":third["id"], "reaction":"加油"}, 403)
+        self.request(c, "daily/cheer", {"id":third["id"], "reaction":"加油"})
+        own = self.request(a, "daily")
+        self.assertEqual(own["replacements"], 0)
+        self.assertEqual([t["seq"] for t in own["tasks"]], [0,1,2,3])
+        self.assertEqual([t["reaction"] for t in own["tasks"]], [None,None,None,"加油"])
+        history = self.request(a, "daily/history")
+        self.assertEqual(history["total"], 4)
+        self.assertEqual(history["items"][2]["note"], "个人记录")
+
+    def test_legacy_draw_with_no_link_is_private_after_upgrade(self):
+        a = self.register("29201", "初夏")
+        b = self.register("29202", "秋日")
+        code = self.request(a, "pair", {"action":"invite"})["code"]
+        self.request(b, "pair", {"action":"join", "code":code})
+        self.request(a, "pair", {"action":"accept"})
+        task = self.draw(a)["tasks"][0]
+        reaction = {"id":task["id"], "reaction":"抱抱"}
+        self.request(b, "daily/cheer", reaction)
+        with self.app.app_context():
+            connect().execute("DROP TABLE daily_shares")
+        self.app = create_app(self.config)
+        self.assertEqual(self.request(b, "daily")["partner"]["tasks"], [])
+        self.request(b, "daily/cheer", reaction, 403)
+        self.assertEqual(self.request(a, "daily")["tasks"], [task])
+        self.assertEqual(self.request(a, "daily/history")["total"], 1)
 
     def test_public_views_deduplicate_by_visitor_or_account_and_exclude_authors(self):
         author = self.register("30001", "暖茶")
