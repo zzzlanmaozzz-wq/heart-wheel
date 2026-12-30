@@ -1,0 +1,174 @@
+html:not([data-page=wheel]) .hero,html:not([data-page=home]) #lobby,html:not([data-page=game]) #arcade,[data-page=home] .back-home,[data-page=wheel] .arc-settings{display:none}
+.brand,.back-home,.game-link,.tg{text-decoration:none}
+.back-home,.tg,.consent,.arc-top,.game-bar,.game-bar strong,.welcome,.game-link{display:flex;align-items:center}
+header{gap:23px}
+nav{margin-left:auto;gap:clamp(16px,2vw,32px)}
+.back-home{gap:7px;min-height:42px;padding:0 17px;color:#972344;background:#fff9;border:1px solid white;border-radius:23px;font-size:15px;font-weight:600}
+.back-home:hover{background:white}
+#account{border-radius:24px;background:#fff9;border:1px solid white;padding:0 16px;color:#9e2841;font-weight:600}
+footer{gap:20px}
+.consent{gap:6px}
+.tg{min-height:42px;gap:6px;font-size:14px;font-weight:600;color:#66414e}
+.tg:hover{color:#be1d42}
+#lobby{width:min(89%,1160px);margin:auto;padding-block:12px 20px}
+.welcome{justify-content:center;gap:22px;font-size:clamp(40px,4vw,58px);margin-left:1em}
+.welcome h1{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;letter-spacing:.02em;font-weight:900;color:#d82047}
+.welcome img{object-fit:contain}
+.welcome img:last-child{margin-left:-.85em}
+.lobby-intro{text-align:center;font-size:16px;letter-spacing:.02em;color:#865460;margin:14px auto clamp(25px,4.5vh,48px)}
+.library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.65vw,24px)}
+.game-link{isolation:isolate;position:relative;overflow:hidden;border-radius:26px;border:2px solid #fffe;background:linear-gradient(118deg,var(--tint) -12%,#fffdfa 87%);box-shadow:0 9px 22px #b5455911,inset 0 -3px 5px #ffd3cd28;min-height:clamp(142px,18svh,185px);padding:20px 18px;gap:6.5%;transition:transform .22s,box-shadow .22s}
+.game-link img{width:35%;height:auto;aspect-ratio:1;object-fit:contain;flex:none;filter:drop-shadow(0 9px 6px #92353624);transition:transform .22s}
+.game-link h2{font-size:clamp(19px,1.65vw,25px);line-height:1.3;white-space:nowrap;letter-spacing:.02em;margin-bottom:8px}
+.game-link p{font-size:clamp(13px,1vw,15px);color:#79505b;line-height:1.5;text-wrap:balance}
+.game-link .icon{position:absolute;right:14px;top:15px;width:18px;height:18px;color:#c5979d}
+.game-link:before,.game-link:after{content:'';position:absolute;z-index:-1;left:19%;width:47%;aspect-ratio:1;border:1px solid #fffe;border-radius:50%;transform:translate(-50%,0)}
+.game-link:after{width:59%;opacity:.6}
+.g0,.g3,.g8{--tint:#ffc2cb}
+.g1,.g4,.g6{--tint:#ffdab0}
+.g2,.g5,.g7{--tint:#bcefe4}
+.g4{--tint:#ffe6a7}.g1{--tint:#ffd5be}.g3{--tint:#ffd3d9}.g7{--tint:#caebfb}
+@media(hover:hover){.game-link:hover{transform:translateY(-3px);box-shadow:0 14px 40px #ae3d5224}.game-link:hover img{transform:scale(1.06)}}
+.game-link:active{scale:.98}
+#arcade{width:min(92%,860px);margin:0 auto;padding:12px 0 20px}
+.arc-top,.game-bar{justify-content:space-between}
+.arc-top h1{font:900 clamp(29px,3vw,44px)/1.3 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.03em}
+.arc-link{gap:6px;font-size:15px;color:#854052}
+.game-bar{margin:24px 0 18px;background:#fffc;border:1px solid #fff;box-shadow:0 5px 20px #bd385010;border-radius:20px;padding:7px 22px;color:#81404e;gap:12px;min-height:64px}
+.game-bar strong{gap:8px;min-width:0;font-size:17px;color:var(--p-ink);overflow-wrap:anywhere}
+.round-number{font-weight:600;white-space:nowrap}
+.game-bar button{flex:none;color:#97334a;font-weight:600;gap:4px}
+.game-bar .badge{width:23px}
+.play-space{min-width:0;width:100%}
+.play-space>.empty-state{width:min(380px,100%);margin:auto}
+.play-space>.empty-state .btn,.bottom-tip+.btn{margin-top:15px}
+@media(max-width:1080px){
+  .game-link{gap:4%;padding:15px 12px;min-height:140px}
+  .game-link .icon{display:none}
+  #lobby,header{width:93%}
+}
+@media(max-width:925px){
+  .game-link{flex-direction:column;justify-content:center;text-align:center;gap:8px;min-height:187px}
+  .game-link img{width:88px}
+  .game-link h2{justify-content:center;margin-bottom:4px}
+  .game-link:after,.game-link:before{left:50%;top:55px;transform:translate(-50%,-50%);width:115px}
+  .game-link:after{width:146px}
+  .game-link{background:linear-gradient(180deg,var(--tint) -42%,#fffdfa 90%)}
+  nav{gap:11px}
+  nav button{font-size:14px}
+  .separator{display:none}
+  .back-home{padding:0 11px}
+  header{gap:12px}
+}
+@media(max-width:800px){
+  nav button span{display:none}
+  nav button,#account{padding:0;width:44px;flex:none}
+  nav{gap:3px}
+  .sound{box-shadow:none;background:transparent;border:0}
+  .back-home{padding:0 13px}
+}
+@media(max-width:630px){
+  header{height:66px;gap:6px}
+  nav{gap:0;margin-right:0}
+  nav button,#account{width:39px}
+  #account{height:39px;min-height:39px}
+  .brand{font-size:19px;gap:4px}
+  .brand img{width:32px}
+  html:not([data-page=home]) .brand{display:none}
+  .back-home{font-size:14px;gap:6px;padding:0 10px;min-height:39px}
+  .welcome{gap:12px;font-size:34px;margin-top:4px}
+  .welcome img{width:31px;height:auto}
+  .lobby-intro{font-size:13px;margin:9px auto 20px}
+  #lobby{width:92%;padding:6px 0 10px}
+  .library{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .game-link{border-radius:21px;gap:7px;min-height:153px;padding:12px 5px}
+  .game-link img{width:77px}
+  .game-link h2{font-size:17px}
+  .game-link p{font-size:12px}
+  .game-link:before,.game-link:after{top:44px;width:96px}
+  .game-link:after{width:118px}
+  .game-link:last-child{grid-column:1/-1;min-height:102px;flex-direction:row;background:linear-gradient(120deg,#ffccd2,#fffcf8 88%);text-align:left;gap:20px}
+  .game-link:last-child h2{justify-content:flex-start}
+  .game-link:last-child:before,.game-link:last-child:after{display:none}
+  .arc-link{gap:4px;font-size:13px}
+  .arc-top h1{font-size:clamp(21px,6vw,29px)}
+  #arcade{padding:6px 0 14px}
+  .game-bar{margin:13px 0;padding:4px 12px;min-height:54px;gap:7px;border-radius:16px;font-size:14px}
+  .game-bar strong{font-size:14px;gap:4px}
+  .game-bar .avatar{width:27px;height:27px}
+  .game-bar .badge{width:19px}
+  .game-bar button{gap:2px}
+  footer{gap:1px;flex-direction:column;padding-block:13px}
+  .tg{font-size:13px}
+  .consent{gap:4px}
+}
+@media(max-width:360px){
+  .brand{font-size:17px}
+  nav button,#account{width:35px}
+  #account{min-height:35px;height:35px}
+  .welcome{font-size:30px}
+  .game-link h2{font-size:16px}
+  .game-link p{font-size:11px}
+  .game-link{min-height:139px}
+  .game-link img{width:67px}
+  .library{gap:9px}
+}
+@media(min-width:761px){footer{padding-block:0;min-height:54px}}
+
+
+/* Game library and guest submissions */
+.g9{--tint:#ffd3dd}
+.lobby-intro,.lobby-intro a,.post-filter,.post-filter a,.post-filter label,.public-list b,.public-list article>div,.post-code{display:flex;align-items:center;gap:6px}
+.lobby-intro{justify-content:center;margin:6px auto clamp(17px,3.8vh,35px);gap:18px}
+.lobby-intro a,.post-filter a{color:#bf183d;min-height:44px;font-weight:650;text-decoration:none}
+.lobby-intro a .icon{width:17px;height:17px}
+.lobby-intro a .icon:last-child{margin-left:-5px;width:14px}
+#arcade .contribute{width:auto;padding:0 20px;min-height:46px;font-size:15px}
+.community-lead{font-size:15px;color:#74414f;margin:14px 0}
+.post-filter{justify-content:space-between;margin:25px 0 10px}
+.post-filter a{font-size:14px}
+.post-filter select,.post-form select,.post-code input{display:block;min-height:44px;background:white;border:1px solid #ebcdd2;border-radius:12px;padding:0 10px;max-width:100%;color:inherit;font:inherit}
+.public-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.public-list article,.public-list .empty-state{padding:20px 22px;background:#fffc;border:1px solid white;border-radius:19px;box-shadow:0 8px 25px #a52a4212}
+.public-list article>div{justify-content:space-between}
+.public-list article p{line-height:1.75;margin-top:10px;overflow-wrap:anywhere}
+.public-list .empty-state{grid-column:1/-1;padding:44px 16px}
+.public-list .empty-state img{margin-bottom:10px}
+.public-list b{color:#9e2144;font-size:14px}
+.public-list .badge{width:23px}
+.post-form>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.post-form select{width:100%;margin-top:6px}
+.post-form .muted{margin-bottom:14px}
+.post-form textarea{margin:7px 0 0}
+.post-code{gap:10px;margin-top:6px}
+.post-code button{flex:none;width:43%;min-height:48px;color:#b2234c;background:#fff0ee;border-radius:12px;overflow:hidden}
+.post-code input{width:55%;min-width:0;height:53px}
+.post-code img{width:100%;display:block}
+.post-status{color:#b0193b;font-size:14px;margin:14px 0}
+@media(min-width:926px){
+  #lobby{width:min(92%,1232px)}
+  .library{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.45vw,23px)}
+  .game-link{flex-direction:column;text-align:center;justify-content:center;gap:12px;background:linear-gradient(145deg,var(--tint) -20%,#fffdfa 83%);padding:clamp(15px,2.5vh,28px) 4px;min-height:clamp(185px,26svh,270px)}
+  .game-link img{width:min(58%,14svh);min-width:85px}
+  .game-link h2{justify-content:center;font-size:clamp(19px,1.63vw,24px)}
+  .game-link:before,.game-link:after{left:50%;width:72%;top:34%;transform:translate(-50%,-50%);border-color:#fffa}
+  .game-link:after{width:90%}
+  .game-link .icon{display:none}
+}
+@media(min-width:631px) and (max-width:925px){
+  .library{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .game-link{flex-direction:row;min-height:122px;gap:14px;background:linear-gradient(120deg,var(--tint) -22%,white);justify-content:start;padding-inline:7%;text-align:left}
+  .game-link h2{justify-content:flex-start}
+  .game-link:before,.game-link:after{left:18%}
+}
+@media(max-width:630px){
+  .game-link:last-child{grid-column:auto;min-height:inherit;flex-direction:column;gap:7px;text-align:center;background:linear-gradient(180deg,var(--tint) -42%,#fffdfa 90%)}
+  .game-link:last-child h2{justify-content:center}
+  .game-link:last-child:before,.game-link:last-child:after{display:block}
+  .lobby-intro{margin:1px auto 10px;gap:12px}
+  .public-list{grid-template-columns:1fr}
+  .community-lead{font-size:14px}
+  .post-filter select{max-width:135px}
+  .post-code input{font-size:14px}
+}
+

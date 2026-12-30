@@ -1,0 +1,11 @@
+A square 3x3 transparent sprite atlas. Nine beautifully polished 3D toy game icons, on a perfectly REGULAR invisible 3 column by 3 row grid. Each of the 9 icons has a completely TRANSPARENT background on all sides. The icons must be completely separated with generous empty gaps, one icon in the exact center of each cell occupying about 70% of the cell. No tile backgrounds, no boxes, no ground, no glow behind, no overlapping between cells, NO text nor lettering anywhere. Cohesive joyful tactile luxury 3D game icons cast in glossy enamel vinyl, soft rounded edges, chunky charming proportions, soft ambient shadows on the forms, subtle reflected highlights and attractive macro 3D rendering. Floating, mostly front-facing with slight creative isometric angle. High contrast colors. The 9 separate objects IN ORDER on three rows are:
+ROW 1 LEFT: a bright cherry-red and ivory prize wheel with alternating wedges and a golden rim, golden pointer and heart center.
+ROW 1 MIDDLE: a fan of 3 thick peach and vivid raspberry pink playing cards with a raised red puffy heart on the front card.
+ROW 1 RIGHT: two shiny dice, one vivid teal and one pearl white with contrasting colorful dots.
+ROW 2 LEFT: two overlapping puffy speech bubbles, one glossy red heart on a cream bubble and one white exclamation on a red bubble.
+ROW 2 MIDDLE: a tiny square board game with orange and white checkerboard path and two upright glossy red and teal pawns on it.
+ROW 2 RIGHT: a turquoise green bingo card with a neat 3x3 grid of tiny cream tiles with a few pink heart counters forming a diagonal line.
+ROW 3 LEFT: two overlapping gold and dark coral red classical theatrical masks, comedy and tragedy.
+ROW 3 MIDDLE: a mint blue and white thick handled magnifying glass over a puffy coral heart.
+ROW 3 RIGHT: a round ornate golden love compass with deeply saturated rose face and an elegant heart arrow pointing diagonally, clearly circular.
+Isolated transparent PNG with even spacing, looks beautiful and crisp at small sizes. Zero writing or words.

@@ -1,0 +1,169 @@
+.ch-box {
+  container-type:inline-size; max-width:640px; width:100%; margin-inline:auto; text-align:center;
+  color:var(--p-ink); display:flex; flex-direction:column; align-items:center;
+}
+.ch-main {
+  width:min(100%,310px); min-height:54px; padding:8px 12px; font-size:18px; font-weight:700;
+  letter-spacing:.04em; border-radius:17px; color:#fff; border:1px solid #dc2048;
+  background:linear-gradient(115deg,#ed3156,#d71341); box-shadow:0 7px 16px #dc264732,inset 0 1px #fff5;
+}
+.ch-main:disabled {box-shadow:none;filter:saturate(.6)}
+.ch-main:enabled:hover {box-shadow:0 9px 20px #dc26474a;background-color:#c52143}
+.ch-tip,.ch-rule {color:#855462; font-size:14px; line-height:1.65;text-wrap:balance}
+.ch-tip {margin:14px 0 16px}
+
+/* Two independently rotating cubes. Keep three-dimensional ancestors free of clipping and filters. */
+.ch-pair {
+  width:min(100%,520px); display:grid; grid-template-columns:1fr 1fr; gap:7%; position:relative;
+  padding:clamp(24px,7cqw,40px) 0 0; margin:5px auto 0;
+}
+.ch-pair:before,.ch-pair:after {
+  content:""; position:absolute; pointer-events:none; width:7%; aspect-ratio:1; left:46.5%;
+  top:15%; background:url('/assets/gold.webp') no-repeat center/contain;
+}
+.ch-pair:after {width:4%;left:48%;top:48%;background-image:url('/assets/spark.webp')}
+.ch-die {display:flex; flex-direction:column; align-items:center; container-type:inline-size}
+.ch-pad {
+  width:62cqw; --r:31cqw; aspect-ratio:1; perspective:310cqw;
+  margin-block:14cqw 29cqw; position:relative;
+}
+.ch-pad:before {
+  content:"";position:absolute; inset:110% -17% -42%; background:radial-gradient(ellipse,#d452656b,transparent 70%);
+  filter:blur(1.5cqw); border-radius:50%;
+}
+.ch-tilt,.ch-cube {position:absolute;inset:0;transform-style:preserve-3d}
+.ch-tilt {transform:rotateX(-15deg) rotateY(17deg)}
+.ch-die+.ch-die .ch-tilt {transform:rotateX(-15deg) rotateY(-17deg)}
+.ch-core {position:absolute;inset:2cqw;border-radius:4%;background:#f9506d;backface-visibility:hidden}
+.ch-die+.ch-die .ch-core {background:#ffd2be}
+.ch-face {
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  color:white; background:linear-gradient(150deg,#ff7584,#f43156 44%,#d50e3c 94%); border-radius:13%;
+  box-shadow:inset 0 0 0 .8cqw #ff8792,inset 0 1.8cqw 2.3cqw #ffcfcdab,inset 0 -2.5cqw 3cqw #86021d30;
+  backface-visibility:hidden; gap:3cqw; text-shadow:0 1px 1px #b516406b; user-select:none;
+}
+.ch-face:before {
+  content:""; position:absolute; inset:7%; border-radius:9%; border:1px solid #ffede769;
+  border-top-color:#fff8; pointer-events:none;
+}
+.ch-face .icon {width:16cqw;height:16cqw;stroke-width:1.65}
+.ch-face b {font-size:12cqw;font-weight:750;line-height:1.2;white-space:nowrap}
+.ch-die+.ch-die .ch-face {
+  background:linear-gradient(145deg,#fff,#fff3e7 55%,#ffd4c1);color:#cc1b42; text-shadow:0 1px 1px white;
+  box-shadow:inset 0 0 0 .8cqw #ffcbb6,inset 0 2cqw 2cqw #fff,inset 0 -2.5cqw 3cqw #f8907133;
+}
+.ch-die+.ch-die .ch-face:before {border-color:#edaa986e}
+.ch-lock {
+  color:#875460; font-size:14px; gap:5px;font-weight:550; background:#fffafa; border-radius:40px;
+  padding:6px clamp(9px,8cqw,20px); border:1px solid #f1d5d7;white-space:nowrap;
+}
+.ch-lock[aria-pressed=true],.ch-lock:hover:enabled {background:#ffedf0;color:#c51b42;border-color:#ee8091}
+.ch-dice {padding-bottom:10px}
+
+/* The fixed gold pin reads the top wedge. Keep labels horizontal throughout a spin. */
+.ch-stage {
+  container-type:inline-size;position:relative; width:min(95%,430px,max(275px,47svh)); aspect-ratio:1;
+  margin:clamp(23px,4cqw,30px) auto 12px;
+}
+.ch-poses {overflow:hidden;overflow:clip;padding:8px 0}
+.ch-wheel {
+  display:block; position:absolute;inset:0; width:100%;height:100%;border-radius:50%;user-select:none;
+  background:linear-gradient(165deg,#ff9c99,#f63257 36%,#d81441 74%,#f1576d);
+  box-shadow:inset 0 0 0 .55cqw #ffbeb4,inset 0 1.2cqw 1cqw #fff8,0 1.4cqw #c32345,0 3.2cqw 6cqw #d2465940;
+}
+.ch-bulbs,.ch-disc,.ch-wedge,.ch-hub,.ch-marker {position:absolute;pointer-events:none}
+.ch-bulbs {inset:0}
+.ch-bulbs i {
+  position:absolute;left:49.1%;top:49.1%; width:1.8%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 45% 32%,#fff 10%,#ffe7a7 65%,#f6a942);box-shadow:0 0 1.4cqw #ffefbc;
+}
+.ch-disc {
+  inset:6.2%;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 .6cqw #fff9e5,0 0 0 1.16cqw #ffa453,0 0 0 1.5cqw #ffe7aa,inset 0 .4cqw 2cqw #9c122e50;
+}
+.ch-wedge {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;transform:translate(-50%,-50%);
+  color:#fff; font-size:4.1cqw;letter-spacing:.025em;line-height:1.2;white-space:nowrap;
+}
+.ch-wedge:nth-child(even) {color:#bd1a40}
+.ch-wedge .ch-long {font-size:3.8cqw;letter-spacing:0}
+.ch-hub {
+  inset:37.4%;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  font-size:3.8cqw; font-weight:750; color:#c11b44; background:linear-gradient(145deg,#fffdf9,#ffeddd);
+  box-shadow:inset 0 0 0 .72cqw #fff7c2,inset 0 0 0 1.65cqw #ffbc5a,inset 0 -2cqw 2cqw #ffc47b,0 .9cqw 2cqw #ad184b73;
+  transition:scale .18s;
+}
+.ch-hub img {width:45%;height:auto}
+.ch-wheel:hover:enabled .ch-hub {scale:1.06}
+.ch-wheel:disabled .ch-hub {scale:.94}
+.ch-marker {top:-5%;left:43.5%;width:13%;aspect-ratio:1/1.28;filter:drop-shadow(0 .6cqw .65cqw #ae1a3a70)}
+.ch-marker:before,.ch-marker:after {content:"";position:absolute}
+.ch-marker:before {
+  inset:8% 8% 24%;border-radius:52% 52% 52% 10%;transform:rotate(-45deg);
+  background:linear-gradient(150deg,#fff6bf,#ffc653 52%,#ec7d24);box-shadow:inset 0 0 0 .6cqw #fff2bf;
+}
+.ch-marker:after {
+  inset:25% 30% 43%;border-radius:50%;background:radial-gradient(circle at 34% 27%,#fff4e8,#ff7677 21%,#de163c 70%);
+  box-shadow:0 0 0 .4cqw #ffe4a6;
+}
+.ch-poses .ch-tip {margin-bottom:0}
+.ch-poses .ch-tip:empty {display:none}
+.ch-pose-tools,.ch-filter-header {display:flex;gap:8px;align-items:center}
+.ch-pose-tools {flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:14px}
+.ch-pose-tools button,.ch-change,.ch-filter-list button {
+  color:#b81b42;border:1px solid #f1c5ce;border-radius:14px;background:#fff7f5;font-weight:600;
+  padding:6px 12px;gap:5px;
+}
+.ch-open-filter span {color:#905262;font-weight:500}
+.ch-filter {width:min(100%,460px);padding:3px 5px 5px;font-size:14px}
+.ch-filter-header {justify-content:space-between;color:#865662}
+.ch-filter-header button,.ch-apply {color:#c31d45;min-width:48px;font-weight:650}
+.ch-filter-list {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px}
+.ch-filter-list button {color:#825662; background:#fff; border-color:#e7d7d9; padding:4px 0}
+.ch-filter-list button[aria-pressed=true] {background:#ffe4ea;color:#b1173c;border-color:#ff7892}
+.ch-filter-list button:disabled {opacity:.72}
+.ch-pose-tools button:enabled:hover,.ch-filter-list button:enabled:hover,.ch-change:hover {background:#ffdbe2}
+.ch-pose-answer.answer {padding:4px 0 18px}
+.ch-pose-answer.answer p {font-size:17px;line-height:1.75;text-align:left;margin:14px 0}
+.ch-pose-answer .answer-icon {width:56px;height:56px;font-size:25px}
+.ch-change {font-size:14px;margin-left:10px;vertical-align:middle}
+.ch-pose-answer .star-btn {vertical-align:middle}
+@container (max-width:310px) {
+  .ch-filter-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ch-pose-tools button {font-size:13px;padding:5px 8px}
+}
+
+/* Both players commit before scores or answers are shown. */
+.ch-never {max-width:540px;padding-top:8px}
+.ch-scores {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:12px}
+.ch-score {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 5px;text-align:left;align-items:center;
+  padding:10px clamp(10px,3.6cqw,18px);background:#fff8f6;border-radius:17px;border:1px solid #f0d9d7;
+}
+.ch-score span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650; font-size:15px}
+.ch-score b {grid-column:2;grid-row:1/3;color:#c31d45;font-size:clamp(15px,4cqw,21px)}
+.ch-score small {color:#8a5c69;font-size:13px}
+.ch-score.ch-playing {border-color:#f66a85;background:#ffeff2}
+.ch-playing small {color:#cb1c43}
+.ch-postcard {
+  margin:24px 0 0; width:100%; min-height:clamp(160px,40cqw,215px); display:flex; align-items:center;
+  flex-direction:column; justify-content:center; gap:13px; padding:26px 8%; border-radius:24px;
+  background:radial-gradient(ellipse at 50% 88%,#fffdf8 17%,transparent 80%),linear-gradient(140deg,#fff1e8,#ffe3e7);
+  border:1px solid #f7d3cc; box-shadow:inset 0 0 0 5px #fffcfa,0 5px 0 -2px #f6cfca,0 10px 22px #d3425414;
+}
+.ch-postcard p {font-size:clamp(20px,5cqw,28px);text-wrap:balance;line-height:1.55;font-weight:700;letter-spacing:.025em}
+.ch-lead {display:flex;align-items:center;gap:9px;color:#c32549;font-size:16px;font-weight:650;letter-spacing:.08em}
+.ch-lead .icon {color:#e8823f;width:18px}
+.ch-asking {font-size:17px;line-height:1.55;margin:22px 0 13px;overflow-wrap:anywhere;max-width:100%}
+.ch-asking b {color:#c31d45}
+.ch-vote {display:flex;width:100%;gap:12px}
+.ch-vote .ch-main {flex:1;min-width:0}
+.ch-main.ch-no {background:#fff7f6;border-color:#f3c8cf;box-shadow:none;color:#c91d47}
+.ch-main.ch-no:hover {background:#ffebee;box-shadow:none}
+.ch-skip {gap:3px;font-size:14px;color:#87505d;margin-top:4px}
+.ch-skip:hover {color:#c11b44}
+.ch-next {margin-bottom:16px}
+.ch-rule {font-size:13px}
+@media(prefers-reduced-motion:reduce) {
+  .ch-box * {transition:none!important}
+}

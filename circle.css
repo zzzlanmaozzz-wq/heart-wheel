@@ -1,0 +1,56 @@
+/* A sixth, separately chosen tier. Regular automatic play stops at tier five. */
+.levels{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.15fr);gap:clamp(5px,.55vw,9px)}
+.levels button{min-width:0;white-space:nowrap;padding:0}
+.levels button:last-child{color:#822343;background:linear-gradient(165deg,#fff9ed,#ffe5e5);border-color:#ebbaaf}
+.levels button:last-child[aria-pressed=true]{color:#ffefd9;background:linear-gradient(155deg,#a9304b,#5f1432);box-shadow:inset 0 0 0 1px #f1be76,0 4px 10px #8a1b3930;border-color:#8d213f}
+.levels button:last-child:hover{border-color:#ba5462}
+.levels .circle-mark{width:39px;height:30px;object-fit:cover}
+.circle-mark{display:block;object-fit:contain}
+.circle-on .game-bar .circle-mark,.sd-label .circle-mark{width:30px}
+.circle-banner{border-radius:19px;display:flex;align-items:center;gap:14px;background:radial-gradient(ellipse at top left,#b74556,#641130);color:#fff1e7;padding:14px 16px;margin-bottom:16px}
+.circle-banner .circle-mark{width:78px;height:60px;object-fit:cover}
+.circle-banner p{font-size:13px;margin-top:3px;color:#ffdcb8}
+.circle-banner b{font-size:18px}
+.circle-modal{width:min(540px,calc(100vw - 24px))}
+.circle-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 8px}
+.circle-line{display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.5;font-weight:600;font-size:14px;color:#69434b;margin:20px 0 12px}
+.circle-line i{width:9px;height:9px;border-radius:50%;background:#289363}
+.circle-line i+i{margin-left:13px;background:#e29a20}
+.circle-line i:last-child{background:#dd2146}
+.circle-modal .primary,.wheel-circle .main-btn,.wheel-circle .play-actions>.primary,.circle-on .sm-draw,.circle-result .primary{background:linear-gradient(118deg,#a7284c,#7d1534);border-color:#82132e;box-shadow:0 6px 18px #9d183e35}
+.circle-modal .primary{margin-top:17px}
+.wheel-circle h1,.circle-on .arc-top h1{color:#8e193c}
+.wheel-circle .disc{background:repeating-conic-gradient(from -22.5deg,#fff6ed 0deg .16deg,transparent .58deg 44.42deg,#fff6ed 44.84deg 45deg),repeating-conic-gradient(from -22.5deg,#98203e 0deg,#771533 45deg,#fff0dc 45deg,#ffe6db 90deg)}
+.wheel-circle .bezel{background:linear-gradient(130deg,#f26e76,#951735 47%,#710d35)}
+.wheel-circle .slice.light,.wheel-circle .panel-head h2 .icon{color:#98203e}
+.circle-result .answer-icon{background:linear-gradient(135deg,#cb3c5f,#701334)}
+.circle-result .answer{padding-bottom:20px}
+.signal-bar{display:flex;gap:10px;margin-top:16px}
+.signal-bar button{width:50%;min-height:43px;border-radius:14px;font-size:14px;font-weight:600}
+.signal-bar .signal-slow{background:#fff2d8;color:#815516}
+.signal-bar .signal-stop{background:#ffe3e3;color:#aa1836}
+.signal-bar .signal-go{background:#e3f5e8;color:#186340}
+.signal-rest{text-align:center;padding:4px 0 18px}
+.signal-rest .badge{margin:0 auto 15px;width:110px;height:86px;object-fit:cover}
+.signal-rest p{font-size:14px;color:var(--p-muted);margin-top:10px}
+.sd-circle{font-size:13px}
+@media(max-width:520px){
+  .levels{gap:5px;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.22fr)}
+  .levels button{font-size:13px;border-radius:12px}
+  .levels .circle-mark{width:34px;height:27px}
+  .circle-banner{padding:13px;gap:11px}
+  .circle-banner .circle-mark{width:60px;height:52px}
+  .circle-banner b{font-size:16px}
+  .circle-banner p,.circle-line{font-size:12px}
+  .circle-modal .modal-body{padding-inline:17px}
+  .circle-grid .icon{display:block}
+  .circle-on .game-bar button{gap:1px}
+  .circle-on .game-bar .circle-mark{width:23px;height:24px}
+}
+@media(max-width:360px){
+  .levels{gap:3px}
+  .levels button{font-size:12px}
+  .circle-line{gap:4px}
+  .circle-line i+i{margin-left:6px}
+}
+

@@ -1,0 +1,13 @@
+*
+!app.py
+!daily.py
+!daily_bank.json
+!captcha.py
+!moderation.py
+!make_admin.py
+!admin.html
+!admin.css
+!admin.js
+!schema.sql
+!requirements.txt
+!Dockerfile

@@ -1,0 +1,122 @@
+gate: checking index.html (gaming); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 39 FAIL open
+  FAIL cta              section#lobby  [1440, 390]
+       the hero has no button (the nav's does not count)
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  FAIL moment-none      (the page)  [1440]
+       a gaming page (--type) deals no moment: every kind carries one, two on a long page (moments.md)
+       fix: deal one (moments.mjs pick --page gaming) and mount it in its own section
+  FAIL hero-screen      section#lobby "今晚玩什么？10 款双人游戏，全部免费投稿广场心动转盘转出下一次心动心动卡牌四张"  [1440]
+       the hero ends at 817px on a 900px screen, 83px above the fold: it ends at the fold, 1px either way (SR-1)
+       fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  FAIL hero-screen      footer "仅限 18 岁以上·双方自愿，随时可以跳过加入 Telegram 群聊"  [1440]
+       54px of the next section shows on the first screen (from 846px on a 900px screen): nothing below the hero shows at load (SR-1)
+       fix: end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)
+  FAIL section-height   footer "仅限 18 岁以上·双方自愿，随时可以跳过加入 Telegram 群聊"  [1440]
+       the section is 54px tall (0.1 screens), 846px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height (screen-short) section#lobby "今晚玩什么？10 款双人游戏，全部免费投稿广场心动转盘转出下一次心动心动卡牌四张"  [1440]
+       the section starts at 117px, 117px below the screen grid (0 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL one-section      footer "仅限 18 岁以上·双方自愿，随时可以跳过加入 Telegram 群聊"  [1440]
+       the screen at scroll 0px (stride 0) shows 54px of section 2 and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-heading      div.library > a.game-link.g0 > div > h2 "心动转盘"  [1440]
+       the hero holds an h2 (10): its heading is the h1, and an h2 opens the next section (SR-5)
+       fix: give each section one h2, first in its .wrap, and the hero only its h1
+  FAIL container-edges  footer "仅限 18 岁以上·双方自愿，随时可以跳过加入 Telegram 群聊"  [1440]
+       the content of section 2 runs 487px from the left and 485px from the right (read from its outermost blocks: no .wrap): the page's container starts at 104px; the margin is 64-120px at 1440px (one container, equal margins,
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  header "心动时刻 全部游戏 游戏设置 玩法说明 我的收藏 登录/注册"  [1440]
+       the nav's content runs 79px from the left and 79px from the right (read from its outermost blocks: no .wrap): the page's container starts at 104px (one container, equal margins, 2px either way) (SR-6)
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  a.skip-link "跳到游戏"  [1440]
+       a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  div.sky  [1440]
+       a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 4 more like it: "心动时刻 全部游戏 游戏设置 玩法说明 我的收藏", "仅限 18 岁以上·双方自愿，随时可以跳过加入 ", "今晚玩什么？10 款双人游戏，全部免费投稿广场心") (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  header > a.brand "心动时刻"  [1440]
+       "心动时刻" runs 79-232px, outside the container lines of the nav at 104-1336px: full width is for background layers and grounds only (SR-6)
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges  button#account "登录/注册"  [1440]
+       "登录/注册" runs 1231-1361px, outside the container lines of the nav at 104-1336px: full width is for background layers and grounds only (and 2 more like it: "登录/注册", "登录/注册") (SR-6)
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges  div.library > a.game-link.g4 > div > h2 "心动棋盘"  [1440]
+       the h2 starts 1069px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  div.library > a.game-link.g9 > div > h2 "随机 SM 任务"  [1440]
+       the h2 starts 1042px right of the container's left: every h1 and h2 starts on it, 2px either way (and 12 more like it: "姿势转盘", "真心话大冒险", "浪漫骰子") (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL spill            #lobby h1 "今晚玩什么？"  [1440, 390]
+       x 600.5 to 953, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby h2 "心动转盘"  [1440, 390]
+       x 168.4 to 269.3, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby p "转出下一次心动"  [1440, 390]
+       x 168.4 to 269.3, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby h2 "心动卡牌"  [1440, 390]
+       x 419 to 519.8, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby p "四张牌，选一张"  [1440, 390]
+       x 419 to 519.8, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby h2 "浪漫骰子"  [1440, 390]
+       x 669.6 to 770.4, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby p "摇出动作和位置"  [1440, 390]
+       x 669.6 to 770.4, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby h2 "真心话大冒险"  [1440, 390]
+       x 898.6 to 1042.6, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby p "回答问题，或接受挑战"  [1440, 390]
+       x 898.6 to 1042.6, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby h2 "心动棋盘"  [1440, 390]
+       x 1149.1 to 1293.1, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby p "掷骰前进，向终点出发"  [1440, 390]
+       x 1149.1 to 1293.1, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby h2 "默契宾果"  [1440, 390]
+       x 168.4 to 269.3, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby p "一起点亮一条线"  [1440, 390]
+       x 168.4 to 269.3, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby h2 "关键词剧场"  [1440, 390]
+       x 404.6 to 534.2, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby p "挑个词，演一段故事"  [1440, 390]
+       x 404.6 to 534.2, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby h2 "我从来没有"  [1440, 390]
+       x 655.2 to 784.8, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby p "猜猜谁有过这些经历"  [1440, 390]
+       x 655.2 to 784.8, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby h2 "姿势转盘"  [1440, 390]
+       x 913 to 1028.2, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby p "探索十种性爱体位"  [1440, 390]
+       x 913 to 1028.2, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby h2 "随机 SM 任务"  [1440, 390]
+       x 1146.2 to 1296.1, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL spill            #lobby p "主导、服从与轻拍"  [1440, 390]
+       x 1146.2 to 1296.1, the page runs 0 to 0
+       fix: keep it inside the .wrap; nothing past the right edge
+  FAIL neighbour        #lobby section "今晚玩什么？10 款双人游戏，全部免费投稿广场心动转盘转出下一次"  [1440]
+       framed, 54px of the footer shows
+       fix: keep the next section's heading and picture out of this screen
+  FAIL hero-fold        #lobby section "今晚玩什么？10 款双人游戏，全部免费投稿广场心动转盘转出下一次"  [1440, 390]
+       starts at y 117, not under the nav
+       fix: the hero fills the first screen alone, its button inside it
+  18 WARN (not blocking), first: assets (the page); card-layout section#lobby > div.library "心动转盘 转出下一次心; copy-headline section#lobby > div.welcome > h1 "今晚玩什么？; copy-headings div.library > a.game-link.g9 > div > h2 ; links section#lobby > div.lobby-intro > a "投稿广
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 39 (rounds used up)

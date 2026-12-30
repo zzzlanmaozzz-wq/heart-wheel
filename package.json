@@ -1,0 +1,1 @@
+{"name":"heart-wheel","private":true,"type":"module","scripts":{"test":"node --test tests/model.test.mjs","start":"python -m http.server 5213 --bind 127.0.0.1"}}

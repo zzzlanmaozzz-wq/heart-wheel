@@ -1,0 +1,10 @@
+[Unit]
+Description=Renew the IP certificate for Heart Wheel
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/heart-wheel
+ExecStart=/bin/sh /opt/heart-wheel/renew.sh
+

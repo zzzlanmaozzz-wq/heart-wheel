@@ -1,0 +1,205 @@
+#account { white-space: nowrap }
+#account.acc-member { color: #be2148 }
+body:has(.acc-dialog[open]) { overflow: hidden }
+.acc-dialog {
+  width: min(455px, calc(100vw - 28px));
+  max-height: min(90vh, 810px);
+  max-height: min(92dvh, 810px);
+  --acc-pad: clamp(17px, 5.5vw, 28px);
+}
+.acc-dialog .acc-head,.acc-dialog .acc-bar,.acc-dialog .acc-together,
+.acc-dialog .acc-join,.acc-dialog .acc-captcha,.acc-dialog .acc-switch,
+.acc-dialog .acc-paired,.acc-dialog .acc-rows li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.acc-head { padding: 18px 17px 11px var(--acc-pad); flex: none }
+.acc-head img { object-fit: contain }
+.acc-head h2 { font-size: 21px; margin-right: auto }
+.acc-head .round { background: #fff1f2; color: #943149 }
+.acc-body {
+  padding: 4px var(--acc-pad) max(var(--acc-pad), env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #f1c4c9 transparent;
+}
+.acc-dialog button { font-size: 15px; font-weight: 600 }
+.acc-dialog button:disabled { opacity: .6; cursor: default }
+.acc-dialog .btn { min-height: 47px; border-radius: 15px }
+.acc-view[aria-busy="true"] { cursor: wait }
+.acc-view[aria-busy="true"] button { cursor: wait }
+.acc-view > .btn { margin-top: 12px }
+.acc-dialog .acc-switch {
+  gap: 4px;
+  background: #fbe9eb;
+  border-radius: 17px;
+  padding: 4px;
+  margin: 0 0 17px;
+}
+.acc-switch button { flex: 1; color: #80505e; border-radius: 13px }
+.acc-switch [aria-pressed="true"] {
+  color: #cc2049;
+  background: white;
+  box-shadow: 0 2px 8px #79233417;
+}
+.acc-auth label,.acc-name-form label {
+  display: block;
+  margin: 13px 0 6px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.acc-dialog input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 13px;
+  background-color: white;
+  border: 1px solid #edccd1;
+  font-size: 16px;
+  border-radius: 14px;
+}
+.acc-dialog input::placeholder { color: #97717b; font-size: 14px }
+.acc-dialog input:focus-visible {
+  border-color: #ea5874;
+  box-shadow: 0 0 0 3px #ffdfe4;
+  outline: 1px solid #db3259;
+}
+.acc-password { position: relative }
+.acc-password input { padding-right: 47px }
+.acc-password button {
+  width: 44px;
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  border-radius: 12px;
+  color: #91646b;
+}
+.acc-password [aria-pressed="true"] { color: #d3264c; background-color: #fff2f4 }
+.acc-dialog .acc-small { font-size: 13px; color: #835863; line-height: 1.65 }
+.acc-auth .acc-small,.acc-name-form .acc-small { margin-top: 7px }
+.acc-name-form { padding-bottom: 4px }
+.acc-name-form label { margin-top: 6px }
+.acc-name-form .btn { margin-top: 11px }
+.acc-dialog input[aria-invalid="true"] { border-color: #cc254a }
+.acc-name-error:not(:empty) { color: #b11538; font-size: 13px; margin-top: 5px }
+.acc-captcha button {
+  flex: 0 0 min(45%, 142px);
+  height: 48px;
+  border: 1px solid #f4d3d9;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 14px;
+  color: #b62547;
+  background: #fff4f1;
+}
+.acc-captcha img { width: 100%; height: 100%; object-fit: contain }
+.acc-auth .btn { margin-top: 19px }
+.acc-dialog .acc-link { font-size: 14px; white-space: nowrap; color: #be2448; gap: 4px }
+.acc-dialog .acc-guest { display: flex; margin: 6px auto -10px; color: #835863 }
+.acc-status:not(:empty) {
+  padding: 10px 12px;
+  margin-top: 15px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  background: #eaf8ef;
+  color: #265938;
+  overflow-wrap: anywhere;
+}
+.acc-status.acc-error { color: #b11538; background: #ffebee }
+.acc-dialog .acc-bar { justify-content: space-between; overflow-wrap: anywhere }
+.acc-bar strong { font-size: 16px; font-variant-numeric: tabular-nums }
+.acc-bar > .acc-link { flex-shrink: 0 }
+.acc-identity { display: grid; min-width: 0; gap: 1px }
+.acc-identity strong { font-size: 18px; line-height: 1.35 }
+.acc-jumps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin: 14px 0 }
+.acc-jumps a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  gap: 6px;
+  border: 1px solid #f3d8d8;
+  border-radius: 14px;
+  color: #b41d43;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  background: #fff;
+  transition: background-color .16s, border-color .16s;
+}
+.acc-jumps .icon { width: 18px; height: 18px }
+.acc-dialog .acc-subtitle { font-size: 16px; color: #572133; font-weight: 700 }
+.acc-dialog .acc-pair {
+  padding: 5px 15px 15px;
+  margin: 10px auto 18px;
+  font-size: 14px;
+  background: linear-gradient(145deg, #fff2f0, #fff8ed);
+  border-radius: 20px;
+  border: 1px solid #f6d8d7;
+  overflow-wrap: anywhere;
+}
+.acc-pair .acc-bar .icon { width: 16px; height: 16px }
+.acc-pair .acc-paired { color: #bc2246; font-weight: 650; gap: 6px; min-width: 0 }
+.acc-paired > span { min-width: 0 }
+.acc-mask { white-space: nowrap; font-variant-numeric: tabular-nums }
+.acc-paired .acc-mask { display: block; color: #835863; font-weight: 500; font-size: 13px }
+.acc-privacy { margin-bottom: 10px; padding-bottom: 11px; border-bottom: 1px solid #f5dcda }
+.acc-pair > .btn,.acc-together,.acc-join,.acc-code { margin-top: 12px }
+.acc-dialog .acc-pair .secondary { background: white }
+.acc-join .btn { width: 82px; flex-shrink: 0 }
+.acc-join input { height: 47px; padding-inline: 11px }
+.acc-code {
+  background: #fffdfb;
+  padding: 3px 13px;
+  border-radius: 14px;
+  border: 1px dashed #efb2b4;
+}
+.acc-code code {
+  color: #7b1e35;
+  letter-spacing: .075em;
+  font: 700 clamp(17px, 5vw, 22px)/1.4 ui-monospace, monospace;
+  user-select: all;
+}
+.acc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  color: #7b434f;
+  margin: 22px 0 20px;
+}
+.acc-stats div { display: flex; flex-direction: column-reverse; gap: 4px }
+.acc-stats div + div { border-left: 1px solid #f5dddf }
+.acc-stats dt { font-size: 13px }
+.acc-stats dd { font-size: 24px; line-height: 1; margin: 0; font-weight: 750; color: #cc2447; overflow-wrap: anywhere }
+.acc-rows { padding: 0; list-style: none; margin: 3px 0 0 }
+.acc-rows li { font-size: 14px; padding: 11px 0; justify-content: space-between }
+.acc-rows li + li { border-top: 1px solid #f9e4e4 }
+.acc-rows span { color: #9b344b; font-variant-numeric: tabular-nums }
+.acc-rows time { display: block; font-size: 12px; color: #835863; margin-top: 2px }
+.acc-subtitle + .acc-small { margin-top: 9px }
+@media (hover: hover) {
+  .acc-dialog .acc-link:hover,.acc-head .round:hover { color: #dd1746 }
+  .acc-dialog .acc-pair .secondary:hover,.acc-jumps a:hover { background-color: #fff1f4 }
+}
+@media (max-width: 380px) {
+  .acc-dialog .acc-head { padding-top: 12px }
+  .acc-dialog .acc-pair { padding-inline: 10px }
+  .acc-dialog .acc-join { gap: 6px }
+  .acc-join .btn { width: 65px }
+  .acc-dialog .acc-together .btn { font-size: 14px }
+  .acc-jumps { gap: 6px }
+  .acc-jumps a { gap: 4px; font-size: 13px }
+  .acc-dialog .acc-paired { gap: 4px; font-size: 13px }
+  .acc-dialog .acc-bar { gap: 6px }
+}
+@media (max-height: 780px) {
+  .acc-dialog .acc-switch { margin-bottom: 10px }
+  .acc-auth label { margin: 9px 0 4px }
+  .acc-auth .acc-small { margin-top: 5px }
+  .acc-auth .btn { margin-top: 12px }
+  .acc-dialog .acc-head { padding-block: 10px 7px }
+}
